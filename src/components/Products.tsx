@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AppWindow, Download, Gamepad2, Globe, Layers, Rocket, ShieldCheck, Store } from 'lucide-react';
+import { AppWindow, BadgeCheck, ChevronDown, Download, Gamepad2, Globe, Layers, MapPin, Phone, Rocket, ShieldCheck, Store } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
 import SectionHeader from './SectionHeader';
@@ -102,6 +102,7 @@ const ProductImages = ({ images, alt, fallback = '?' }: { images?: string[]; alt
 const Products = () => {
   const { t, language } = useLanguage();
   const [filter, setFilter] = useState<Filter>('all');
+  const [openReference, setOpenReference] = useState<string | null>(null);
 
   const filters: { key: Filter; label: string; icon: React.ReactNode }[] = [
     { key: 'all', label: t.products.all, icon: <Layers size={16} /> },
@@ -193,6 +194,13 @@ const Products = () => {
                     </div>
                     <p className="text-slate-400 text-sm mb-4 leading-relaxed">{text.description}</p>
 
+                    {text.note && (
+                      <p className="flex gap-2 text-emerald-200/90 text-xs leading-relaxed mb-4 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/25">
+                        <BadgeCheck size={16} className="shrink-0 text-emerald-400 mt-px" />
+                        <span>{text.note}</span>
+                      </p>
+                    )}
+
                     {product.platforms.length > 0 && (
                       <div className="flex flex-wrap gap-2 mb-5">
                         {product.platforms.map((platform) => (
@@ -246,7 +254,7 @@ const Products = () => {
                       )}
 
                       {/* Standart Mağaza / İndir / Web Butonları */}
-                      {(product.links?.store || product.links?.download || product.links?.web) && (
+                      {(product.links?.store || product.links?.download !== undefined || product.links?.web || product.links?.reference !== undefined || product.reference) && (
                         <div className="flex gap-2.5">
                           {product.links?.store && (
                             <a
@@ -259,15 +267,55 @@ const Products = () => {
                               {t.products.links.store}
                             </a>
                           )}
-                          {product.links?.download && (
+                          {product.links?.download !== undefined && (
                             <a
-                              href={product.links.download}
-                              download
-                              className="flex items-center justify-center flex-1 border border-white/15 hover:border-purple-400 text-slate-300 hover:text-white py-2 px-4 rounded-lg font-medium transition-all duration-300 text-sm"
+                              href={product.links.download || '#'}
+                              target={product.links.download ? '_blank' : undefined}
+                              rel="noopener noreferrer"
+                              onClick={(e) => {
+                                if (!product.links?.download) {
+                                  e.preventDefault();
+                                  alert(t.products.links.comingSoon);
+                                }
+                              }}
+                              className="flex items-center justify-center flex-1 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300 text-sm"
                             >
                               <Download size={16} className="mr-2" />
                               {t.products.links.download}
                             </a>
+                          )}
+                          {product.links?.reference !== undefined && (
+                            <a
+                              href={product.links.reference || '#'}
+                              target={product.links.reference ? '_blank' : undefined}
+                              rel="noopener noreferrer"
+                              onClick={(e) => {
+                                if (!product.links?.reference) {
+                                  e.preventDefault();
+                                  alert(t.products.links.comingSoon);
+                                }
+                              }}
+                              className="flex items-center justify-center flex-1 border border-white/15 hover:border-purple-400 text-slate-300 hover:text-white py-2 px-4 rounded-lg font-medium transition-all duration-300 text-sm"
+                            >
+                              <BadgeCheck size={16} className="mr-2" />
+                              {t.products.links.reference}
+                            </a>
+                          )}
+                          {product.reference && (
+                            <button
+                              type="button"
+                              onClick={() => setOpenReference(openReference === product.id ? null : product.id)}
+                              aria-expanded={openReference === product.id}
+                              className={`flex items-center justify-center flex-1 border py-2 px-4 rounded-lg font-medium transition-all duration-300 text-sm ${
+                                openReference === product.id
+                                  ? 'border-emerald-400/60 text-white bg-emerald-500/10'
+                                  : 'border-white/15 hover:border-purple-400 text-slate-300 hover:text-white'
+                              }`}
+                            >
+                              <BadgeCheck size={16} className="mr-2" />
+                              {t.products.links.reference}
+                              <ChevronDown size={14} className={`ml-1.5 transition-transform duration-300 ${openReference === product.id ? 'rotate-180' : ''}`} />
+                            </button>
                           )}
                           {product.links?.web && (
                             <a
@@ -280,6 +328,35 @@ const Products = () => {
                               {t.products.links.web}
                             </a>
                           )}
+                        </div>
+                      )}
+
+                      {/* Referans bilgi kutusu */}
+                      {product.reference && openReference === product.id && (
+                        <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/[0.07] p-3.5 text-xs space-y-2">
+                          <p className="font-semibold text-white text-sm">{product.reference.name}</p>
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(product.reference.address)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex gap-2 text-slate-300 hover:text-white transition-colors"
+                          >
+                            <MapPin size={14} className="shrink-0 text-emerald-400 mt-px" />
+                            <span>{product.reference.address}</span>
+                          </a>
+                          {product.reference.contacts.map((c) => (
+                            <a
+                              key={c.phone}
+                              href={`tel:+90${c.phone.replace(/\D/g, '').replace(/^0/, '')}`}
+                              className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
+                            >
+                              <Phone size={14} className="shrink-0 text-emerald-400" />
+                              <span className="text-slate-400">
+                                {c.role === 'business' ? t.products.links.referenceBusiness : t.products.links.referenceManager}:
+                              </span>
+                              <span className="font-medium">{c.phone}</span>
+                            </a>
+                          ))}
                         </div>
                       )}
 

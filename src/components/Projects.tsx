@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Github, Calendar, Images, FileText } from 'lucide-react';
+import { BadgeCheck, ExternalLink, Github, Calendar, Images, FileText } from 'lucide-react';
 import { useLanguage } from '../LanguageContext';
 import SectionHeader from './SectionHeader';
 
@@ -9,6 +9,7 @@ const Projects = () => {
   // Sıralama: en yeni proje sol üstte, en eski sağ altta.
   // Bu listelerin sırası locales.ts içindeki projectsData sırasıyla aynı olmalı.
   const images = [
+    '/media/sinema/01_satis.webp',
     '/media/heic2jpg.webp',
     '/media/mpeg2mp4.webp',
     '/media/todo.webp',
@@ -18,6 +19,7 @@ const Projects = () => {
     '/media/quiz.webp',
   ];
   const technologies = [
+    ['Electron', 'JavaScript', 'Node.js', 'AI'],
     ['C#', '.NET 9', 'Magick.NET', 'JavaScript'],
     ['C#', '.NET 9', 'FFmpeg', 'Console App'],
     ['.net', 'ASP Core', 'Tailwind CSS'],
@@ -29,6 +31,7 @@ const Projects = () => {
   // Demo (exe vb.) ve Görseller butonları için Drive linkleri.
   // Boş bırakılan ('') butonlar sitede görünmez; linki yapıştırınca buton otomatik çıkar.
   const liveUrls = [
+    '', // Sinema Bilet -> indirme linki Ürünler sayfasında
     '', // heic2jpg -> heic2jpg.exe Drive linki
     '', // mpeg2mp4 -> mpeg2mp4.exe Drive linki
     '',
@@ -38,6 +41,7 @@ const Projects = () => {
     'https://drive.google.com/drive/folders/1nRKIfYHh5QAYm4g8qShrkIIdqaXeai9l?usp=sharing', // General Quiz
   ];
   const mediaUrls = [
+    '', // Sinema Bilet görseller
     '', // heic2jpg görseller
     '', // mpeg2mp4 görseller
     '', // TodoList görseller
@@ -52,11 +56,13 @@ const Projects = () => {
     '',
     '',
     '',
+    '',
     '/media/db_report.pdf', // Araba Satış/Kiralama Galeri Veritabanı
     '',
     '',
   ];
   const githubUrls = [
+    'https://github.com/0merOGZ/sinema',
     'https://github.com/0merOGZ/heic2jpg',
     'https://github.com/0merOGZ/mpeg2mp4',
     'https://github.com/0merOGZ/toDoList_MyTasks',
@@ -65,7 +71,7 @@ const Projects = () => {
     'https://github.com/HasancanCakicioglu/Custom-BlackJack-Environment-ReinforcementLearning',
     '',
   ];
-  const dates = ['2026', '2026', '2025', '2025', '2024', '2023', '2023'];
+  const dates = ['2026', '2026', '2026', '2025', '2025', '2024', '2023', '2023'];
 
   return (
     <section id="projects" className="pt-32 pb-24 md:pt-36">
@@ -104,6 +110,13 @@ const Projects = () => {
                 <p className="text-slate-400 text-sm mb-4 leading-relaxed">
                   {project.description}
                 </p>
+
+                {project.note && (
+                  <p className="flex gap-2 text-emerald-200/90 text-xs leading-relaxed mb-4 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/25">
+                    <BadgeCheck size={16} className="shrink-0 text-emerald-400 mt-px" />
+                    <span>{project.note}</span>
+                  </p>
+                )}
 
                 {/* Technologies */}
                 <div className="flex flex-wrap gap-2 mb-4">

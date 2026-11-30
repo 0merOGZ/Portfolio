@@ -47,7 +47,13 @@ export interface Product {
   imagesByCategory?: Partial<Record<ProductCategory, string[]>>;
   year?: string;
   platforms: string[];
-  text: Record<Language, { title: string; description: string }>;
+  text: Record<Language, { title: string; description: string; note?: string }>;
+  // Referans butonuna basınca kartta açılan bilgi kutusu (links.reference linkinin yerine)
+  reference?: {
+    name: string;
+    address: string;
+    contacts: { role: 'business' | 'manager'; phone: string }[];
+  };
   links?: {
     store?: string;
     download?: string;
@@ -55,10 +61,57 @@ export interface Product {
     appStore?: string;
     playStore?: string;
     privacyPolicy?: string;
+    reference?: string;
   };
 }
 
 export const products: Product[] = [
+  {
+    id: 'sinema-bilet',
+    categories: ['app'],
+    status: 'released',
+    images: [
+      '/media/sinema/01_satis.webp',
+      '/media/sinema/02_pano.webp',
+      '/media/sinema/03_satis_kayit.webp',
+      '/media/sinema/04_gunluk_kapanis.webp',
+    ],
+    year: '2026',
+    platforms: ['Electron', 'Windows'],
+    text: {
+      tr: {
+        title: 'Sinema Bilet',
+        description: "Sinemalar için bilet satışı, davetiye ve satış kaydını tek yerde toplayan, anonsları otomatik yapan masaüstü uygulaması. Yapay zekâ desteğiyle hazırlandı; para kazanma amacı yok, işletmelere ücretsiz verilmek üzere geliştirildi.",
+        note: "Ataşehir Palladium AVM Max Sinema & Tiyatro'da aktif olarak kullanılıyor. İşletme, Canpark Sinemaları'na entegre edilebilecek bir kopyasını göndererek uygulamayı tavsiye etti.",
+      },
+      en: {
+        title: 'Sinema Bilet',
+        description: "A desktop app for cinemas that brings ticket sales, invitations and sales records together in one place and automates announcements. Built with AI assistance; it is not meant to make money and is made to be given to businesses for free.",
+        note: "Actively used at Max Sinema & Tiyatro in Ataşehir Palladium Mall. The business has sent a copy that can be integrated into Canpark Cinemas and recommended the app.",
+      },
+      es: {
+        title: 'Sinema Bilet',
+        description: "Una aplicación de escritorio para cines que reúne en un solo lugar la venta de entradas, las invitaciones y el registro de ventas, y automatiza los anuncios. Desarrollada con ayuda de IA; no tiene fines de lucro y está pensada para entregarse gratis a los negocios.",
+        note: "Se usa activamente en Max Sinema & Tiyatro del centro comercial Palladium de Ataşehir. El negocio envió una copia que puede integrarse en los cines Canpark y recomendó la aplicación.",
+      },
+      fr: {
+        title: 'Sinema Bilet',
+        description: "Une application de bureau pour les cinémas qui réunit au même endroit la vente de billets, les invitations et l'historique des ventes, et automatise les annonces. Réalisée avec l'aide de l'IA ; sans but lucratif, elle est destinée à être offerte gratuitement aux établissements.",
+        note: "Utilisée activement au Max Sinema & Tiyatro du centre commercial Palladium d'Ataşehir. L'établissement a envoyé une copie pouvant être intégrée aux cinémas Canpark et a recommandé l'application.",
+      },
+    },
+    reference: {
+      name: 'Max Sinema & Tiyatro · Ataşehir Palladium AVM',
+      address: 'Barbaros, Halk Cd. No:8 D:B, 34746 Ataşehir/İstanbul',
+      contacts: [
+        { role: 'business', phone: '(0216) 663 20 10' },
+        { role: 'manager', phone: '(0538) 457 04 13' },
+      ],
+    },
+    links: {
+      download: 'https://drive.google.com/drive/folders/1OCFMU7vaNEJtk6Q_Kughk0UKZnRDYe2t?usp=sharing',
+    },
+  },
   {
     id: 'beverage',
     categories: ['game'],

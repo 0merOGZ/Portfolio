@@ -63,7 +63,7 @@ export const translations = {
       emptyTitle: 'Çok yakında',
       emptyDesc: 'Üzerinde çalıştığım oyunlar ve uygulamalar yayınlandıkça burada yer alacak.',
       status: { released: "Yayınlandı", beta: "Beta", planned: "Planlanıyor", dev: "Geliştiriliyor", soon: "Yakında" },
-      links: { store: 'Mağaza', download: 'İndir', web: 'Web', appStore: 'App Store', playStore: 'Google Play', privacyPolicy: 'Gizlilik Sözleşmesi', backToProducts: 'Ürünlere Dön' }
+      links: { store: 'Mağaza', download: 'İndir', web: 'Web', appStore: 'App Store', playStore: 'Google Play', privacyPolicy: 'Gizlilik Sözleşmesi', backToProducts: 'Ürünlere Dön', reference: 'Referans', comingSoon: 'Bu link yakında eklenecek.', referenceBusiness: 'İşletme', referenceManager: 'Genel Müdür' }
     },
     contact: {
       desc: 'Projeleriniz hakkında konuşmak veya işbirliği yapmak için benimle iletişime geçin.',
@@ -100,6 +100,11 @@ export const translations = {
       }
     ],
     projectsData: [
+      {
+        title: 'Sinema Bilet',
+        description: "Sinemalar için bilet satışı, davetiye ve satış kaydını tek yerde toplayan, anonsları otomatik yapan masaüstü uygulaması. Yapay zekâ desteğiyle hazırlandı; para kazanma amacı yok, işletmelere ücretsiz verilmek üzere geliştirildi.",
+        note: "Ataşehir Palladium AVM Max Sinema & Tiyatro'da aktif olarak kullanılıyor. İşletme, Canpark Sinemaları'na entegre edilebilecek bir kopyasını göndererek uygulamayı tavsiye etti."
+      },
       {
         title: 'HEIC → JPG Dönüştürücü',
         description: "iPhone'dan aktarılan HEIC/HEIF fotoğrafları toplu şekilde JPG'ye çeviren araç. Masaüstü sürümü ilerleme çubuğu ve kalan süre gösterir; tarayıcıda çalışan web sürümü de var. Fotoğraflar hiçbir sunucuya yüklenmez, tüm işlem bilgisayarda yapılır."
@@ -202,7 +207,7 @@ export const translations = {
       emptyTitle: 'Coming soon',
       emptyDesc: 'The games and apps I am working on will appear here as they are released.',
       status: { released: "Released", beta: "Beta", planned: "Planned", dev: "In Development", soon: "Coming Soon" },
-      links: { store: 'Store', download: 'Download', web: 'Web', appStore: 'App Store', playStore: 'Google Play', privacyPolicy: 'Privacy Policy', backToProducts: 'Back to Products' }
+      links: { store: 'Store', download: 'Download', web: 'Web', appStore: 'App Store', playStore: 'Google Play', privacyPolicy: 'Privacy Policy', backToProducts: 'Back to Products', reference: 'Reference', comingSoon: 'This link will be added soon.', referenceBusiness: 'Business', referenceManager: 'General Manager' }
     },
     contact: {
       desc: 'Contact me to discuss your projects or collaborate.',
@@ -239,6 +244,11 @@ export const translations = {
       }
     ],
     projectsData: [
+      {
+        title: 'Sinema Bilet',
+        description: "A desktop app for cinemas that brings ticket sales, invitations and sales records together in one place and automates announcements. Built with AI assistance; it is not meant to make money and is made to be given to businesses for free.",
+        note: "Actively used at Max Sinema & Tiyatro in Ataşehir Palladium Mall. The business has sent a copy that can be integrated into Canpark Cinemas and recommended the app."
+      },
       {
         title: 'HEIC → JPG Converter',
         description: 'A tool that batch-converts HEIC/HEIF photos transferred from an iPhone to JPG. The desktop version shows a progress bar and remaining time, and there is also a web version that runs in the browser. Photos are never uploaded to a server; everything happens locally.'
@@ -341,7 +351,7 @@ export const translations = {
       emptyTitle: 'Muy pronto',
       emptyDesc: 'Los juegos y aplicaciones en los que estoy trabajando aparecerán aquí a medida que se publiquen.',
       status: { released: "Publicado", beta: "Beta", planned: "Planificado", dev: "En desarrollo", soon: "Próximamente" },
-      links: { store: 'Tienda', download: 'Descargar', web: 'Web', appStore: 'App Store', playStore: 'Google Play', privacyPolicy: 'Política de Privacidad', backToProducts: 'Volver a Productos' }
+      links: { store: 'Tienda', download: 'Descargar', web: 'Web', appStore: 'App Store', playStore: 'Google Play', privacyPolicy: 'Política de Privacidad', backToProducts: 'Volver a Productos', reference: 'Referencia', comingSoon: 'Este enlace se añadirá pronto.', referenceBusiness: 'Negocio', referenceManager: 'Gerente General' }
     },
     contact: {
       desc: 'Contáctame para hablar sobre tus proyectos o colaborar.',
@@ -378,6 +388,11 @@ export const translations = {
       }
     ],
     projectsData: [
+      {
+        title: 'Sinema Bilet',
+        description: "Una aplicación de escritorio para cines que reúne en un solo lugar la venta de entradas, las invitaciones y el registro de ventas, y automatiza los anuncios. Desarrollada con ayuda de IA; no tiene fines de lucro y está pensada para entregarse gratis a los negocios.",
+        note: "Se usa activamente en Max Sinema & Tiyatro del centro comercial Palladium de Ataşehir. El negocio envió una copia que puede integrarse en los cines Canpark y recomendó la aplicación."
+      },
       {
         title: 'Convertidor HEIC → JPG',
         description: 'Una herramienta que convierte por lotes fotos HEIC/HEIF de un iPhone a JPG. La versión de escritorio muestra una barra de progreso y el tiempo restante, y también hay una versión web que funciona en el navegador. Las fotos nunca se suben a un servidor; todo se hace localmente.'
@@ -480,7 +495,7 @@ export const translations = {
       emptyTitle: "Bientôt disponible",
       emptyDesc: "Les jeux et applications sur lesquels je travaille apparaîtront ici dès leur sortie.",
       status: { released: "Publié", beta: "Bêta", planned: "Planifié", dev: "En développement", soon: "Bientôt" },
-      links: { store: "Boutique", download: "Télécharger", web: "Web", appStore: 'App Store', playStore: 'Google Play', privacyPolicy: 'Politique de Confidentialité', backToProducts: 'Retour aux produits' }
+      links: { store: "Boutique", download: "Télécharger", web: "Web", appStore: 'App Store', playStore: 'Google Play', privacyPolicy: 'Politique de Confidentialité', backToProducts: 'Retour aux produits', reference: 'Référence', comingSoon: 'Ce lien sera bientôt ajouté.', referenceBusiness: 'Établissement', referenceManager: 'Directeur général' }
     },
     contact: {
       desc: "Contactez-moi pour parler de vos projets ou pour collaborer.",
@@ -517,6 +532,11 @@ export const translations = {
       }
     ],
     projectsData: [
+      {
+        title: 'Sinema Bilet',
+        description: "Une application de bureau pour les cinémas qui réunit au même endroit la vente de billets, les invitations et l'historique des ventes, et automatise les annonces. Réalisée avec l'aide de l'IA ; sans but lucratif, elle est destinée à être offerte gratuitement aux établissements.",
+        note: "Utilisée activement au Max Sinema & Tiyatro du centre commercial Palladium d'Ataşehir. L'établissement a envoyé une copie pouvant être intégrée aux cinémas Canpark et a recommandé l'application."
+      },
       {
         title: "Convertisseur HEIC → JPG",
         description: "Un outil qui convertit par lots en JPG les photos HEIC/HEIF transférées depuis un iPhone. La version de bureau affiche une barre de progression et le temps restant, et il existe aussi une version web qui fonctionne dans le navigateur. Les photos ne sont jamais envoyées sur un serveur : tout se fait en local."
