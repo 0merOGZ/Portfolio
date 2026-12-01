@@ -42,20 +42,20 @@ const Header = () => {
     }`}>
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between w-full">
-          {/* Site İsmi - En Sol (yer tutucu olarak duruyor, görünmez) */}
-          <div aria-hidden className="invisible select-none bg-gradient-to-r from-purple-400 to-blue-500 bg-clip-text text-transparent" style={{ fontFamily: 'Bahnschrift, sans-serif', minWidth: 220, fontWeight: 'bold', fontSize: '1.75em' }}>
+          {/* Site İsmi - En Sol (yer tutucu olarak duruyor, görünmez; 1024-1535px arasında menüye yer açmak için yerleşimden çıkarılır) */}
+          <div aria-hidden className="invisible select-none lg:max-2xl:hidden bg-gradient-to-r from-purple-400 to-blue-500 bg-clip-text text-transparent" style={{ fontFamily: 'Bahnschrift, sans-serif', minWidth: 220, fontWeight: 'bold', fontSize: '1.75em' }}>
             0merOGZ Portfolio
           </div>
 
           {/* Menü - Ortalanmış */}
-          <div className="hidden xl:flex flex-1 justify-center items-center gap-1">
+          <div className="hidden lg:flex flex-1 justify-center items-center gap-0.5 xl:gap-1 lg:mr-4">
             {menuItems.map((item) => (
               <NavLink
                 key={item.href}
                 to={item.href}
                 end
                 className={({ isActive }) =>
-                  `relative px-4 py-2 rounded-full font-display text-[17px] font-medium tracking-wide transition-all duration-300 ${
+                  `relative px-2.5 xl:px-4 py-2 rounded-full font-display text-[15px] xl:text-[17px] font-medium whitespace-nowrap xl:tracking-wide transition-all duration-300 ${
                     isActive
                       ? 'text-white bg-white/[0.08] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]'
                       : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
@@ -106,7 +106,7 @@ const Header = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="xl:hidden text-white ml-2"
+            className="lg:hidden text-white ml-2"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Menu"
           >
@@ -116,7 +116,7 @@ const Header = () => {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="xl:hidden mt-4 p-4 bg-slate-800/95 backdrop-blur-sm rounded-2xl border border-white/[0.06]">
+          <div className="lg:hidden mt-4 p-4 bg-slate-800/95 backdrop-blur-sm rounded-2xl border border-white/[0.06]">
             {menuItems.map((item) => (
               <NavLink
                 key={item.href}
