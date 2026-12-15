@@ -67,6 +67,47 @@ export interface Product {
 
 export const products: Product[] = [
   {
+    id: 'social-play',
+    categories: ['game'],
+    status: 'soon',
+    gameName: true,
+    images: [
+      '/media/socialplay/01_130_oyun.webp',
+      '/media/socialplay/02_kostebek_kim.webp',
+      '/media/socialplay/03_yasak_kelime.webp',
+      '/media/socialplay/04_dogruluk_cesaret.webp',
+      '/media/socialplay/05_mahkeme.webp',
+      '/media/socialplay/06_podyum.webp',
+    ],
+    year: '2026',
+    platforms: ['Flutter', 'Android', 'iOS'],
+    text: {
+      tr: {
+        title: 'Social Play',
+        description: "Arkadaşlarla ve aileyle tek telefondan, yüz yüze oynanan parti oyunları koleksiyonu. Yasak kelime, sessiz sinema, ben kimim, gizli rol ve doğruluk mu cesaret mi gibi yaklaşık 130 oyun var; 2 kişiden 16 kişiye kadar oynanıyor. Oyunu seç, telefonu elden ele dolaştır, puanları topla ve gecenin şampiyonunu belirle.",
+      },
+      en: {
+        title: 'Social Play',
+        description: "A collection of face-to-face party games for friends and family, all played on one phone. It has around 130 games such as forbidden words, charades, who am I, hidden roles and truth or dare, for 2 to 16 players. Pick a game, pass the phone around, collect points and crown the champion of the night.",
+      },
+      es: {
+        title: 'Social Play',
+        description: "Una colección de juegos de fiesta para jugar cara a cara con amigos y familia usando un solo teléfono. Incluye unos 130 juegos, como palabras prohibidas, mímica, quién soy, roles ocultos y verdad o reto, para 2 a 16 jugadores. Elige un juego, pasa el teléfono, suma puntos y corona al campeón de la noche.",
+      },
+      fr: {
+        title: 'Social Play',
+        description: "Une collection de jeux de soirée à jouer face à face entre amis ou en famille avec un seul téléphone. Elle réunit environ 130 jeux, comme les mots interdits, le mime, qui suis-je, les rôles cachés ou action ou vérité, de 2 à 16 joueurs. Choisissez un jeu, faites passer le téléphone, cumulez les points et couronnez le champion de la soirée.",
+      },
+    },
+    links: {
+      // Yayınlanınca: appStore linkini ekle, playStore alanına şunu yapıştır ve status'u 'released' yap
+      // https://play.google.com/store/apps/details?id=com.omeroguz.socialplay
+      appStore: '',
+      playStore: '',
+      privacyPolicy: '/sozlesmeler/SocialPlay',
+    },
+  },
+  {
     id: 'sinema-bilet',
     categories: ['app'],
     status: 'released',

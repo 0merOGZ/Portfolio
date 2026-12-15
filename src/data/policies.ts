@@ -2,6 +2,8 @@
 // ve ürün kartındaki "Gizlilik Sözleşmesi" butonundan açılır.
 // (My Place Called sözleşmesi ayrı olarak components/PrivacyPolicy.tsx içinde durur.)
 
+import { socialPlayPolicy } from './policySocialPlay';
+
 export interface PolicyLink {
   label: string;
   url: string;
@@ -18,11 +20,14 @@ export interface PolicySection {
   title: string;
   paragraphs?: string[];
   bullets?: string[];
+  after?: string[]; // maddelerden sonra gelen paragraflar
   items?: PolicyItem[];
+  link?: PolicyLink;
 }
 
 export interface PolicyLanguage {
   meta: { appLabel: string; developerLabel: string; updatedLabel: string; contactLabel: string; updated: string };
+  intro?: string[]; // ilk bölümden önceki giriş
   sections: PolicySection[];
 }
 
@@ -274,7 +279,7 @@ export const beveragePolicy: Policy = {
   },
 };
 
-export const policies: Policy[] = [beveragePolicy];
+export const policies: Policy[] = [beveragePolicy, socialPlayPolicy];
 
 // "Metni Kopyala" ve ham metin görünümü için düz metin üretir
 export const policyToText = (policy: Policy) => {
@@ -283,16 +288,19 @@ export const policyToText = (policy: Policy) => {
     lines.push(`${lang.meta.appLabel}: ${policy.appName}`);
     lines.push(`${lang.meta.developerLabel}: ${policy.developer}`);
     lines.push(`${lang.meta.updatedLabel}: ${lang.meta.updated}`);
+    if (lang.intro) lines.push('', ...lang.intro);
     for (const s of lang.sections) {
       lines.push('', s.title);
       s.paragraphs?.forEach((p) => lines.push(p));
       s.bullets?.forEach((b) => lines.push(`* ${b}`));
+      s.after?.forEach((p) => lines.push(p));
       s.items?.forEach((it) => {
         lines.push('', it.title);
         it.paragraphs?.forEach((p) => lines.push(p));
         it.bullets?.forEach((b) => lines.push(`* ${b}`));
         if (it.link) lines.push(`* ${it.link.label}: ${it.link.url}`);
       });
+      if (s.link) lines.push(`${s.link.label}: ${s.link.url}`);
     }
     return lines.join('\n');
   };

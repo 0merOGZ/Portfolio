@@ -18,6 +18,9 @@ const Section = ({ section }: { section: PolicySection }) => (
         {section.bullets.map((b) => <li key={b}>{b}</li>)}
       </ul>
     )}
+    {section.after?.map((p) => (
+      <p key={p} className="text-slate-700 mt-2">{p}</p>
+    ))}
     {section.items && (
       <div className="space-y-4 mt-3">
         {section.items.map((item) => (
@@ -45,6 +48,16 @@ const Section = ({ section }: { section: PolicySection }) => (
         ))}
       </div>
     )}
+    {section.link && (
+      <a
+        href={section.link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block mt-2 text-amber-800 hover:text-amber-950 underline font-sans text-xs"
+      >
+        {section.link.label} ↗
+      </a>
+    )}
   </div>
 );
 
@@ -54,6 +67,9 @@ const LanguageBlock = ({ title, lang }: { title: string; lang: PolicyLanguage })
       <Globe size={18} className="text-amber-800" />
       <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-sans">{title}</h2>
     </div>
+    {lang.intro?.map((p) => (
+      <p key={p} className="text-slate-700 leading-relaxed italic bg-amber-900/[0.04] p-4 rounded-lg border-l-4 border-amber-800">{p}</p>
+    ))}
     <div className="space-y-5">
       {lang.sections.map((s) => <Section key={s.title} section={s} />)}
     </div>
