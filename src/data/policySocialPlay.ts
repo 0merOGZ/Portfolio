@@ -5,14 +5,14 @@ export const socialPlayPolicy: Policy = {
   appName: 'Social Play',
   developer: 'OGZ Interactives',
   email: 'ogz.interactives@gmail.com',
-  effectiveDate: { tr: "15 Aralık 2026", en: "15 December 2026" },
+  effectiveDate: { tr: "16 Aralık 2026", en: "16 December 2026" },
   tr: {
     meta: {
       appLabel: "Uygulama Adı",
       developerLabel: "Geliştirici / Yayıncı",
       updatedLabel: "Yürürlük ve Son Güncelleme Tarihi",
       contactLabel: "E-posta",
-      updated: "15 Aralık 2026",
+      updated: "16 Aralık 2026",
     },
     intro: [
       "Social Play (\"uygulama\"), OGZ Interactives (\"biz\") tarafından geliştirilen, tek telefonla yüz yüze oynanan bir parti oyunları uygulamasıdır. Bu politika Android ve iOS sürümlerinde hangi verilerin neden işlendiğini ve seçeneklerini anlatır.",
@@ -25,6 +25,7 @@ export const socialPlayPolicy: Policy = {
           "Yazdığın oyuncu adları ve oyun geçmişin telefonunda kalır; bizim sunucumuza gönderilmez. Böyle bir sunucumuz yok.",
           "Reklamları Google AdMob gösterir ve bunun için bazı cihaz verilerini işler. Yalnız kişiselleştirilmemiş reklam isteriz.",
           "Satın almaları Google Play ya da App Store yürütür, RevenueCat doğrular. Kart bilgin bize ulaşmaz.",
+          "Uygulama hata verirse teknik bir hata raporu GlitchTip'e gider. Raporda oyuncu adları ve oyunda yazdıkların yer almaz.",
           "Uygulama kamera, mikrofon, rehber, fotoğraf ya da GPS konumu izni istemez.",
         ],
       },
@@ -86,24 +87,39 @@ export const socialPlayPolicy: Policy = {
         link: { label: "RevenueCat'in politikası", url: "https://www.revenuecat.com/privacy" },
       },
       {
-        title: "5. Senin başlattığın paylaşımlar",
+        title: "5. Hata raporları (GlitchTip)",
+        paragraphs: [
+          "Uygulamada beklenmedik bir hata ya da çökme olursa, sorunu bulup düzeltebilmemiz için hata takip hizmeti GlitchTip'e otomatik bir rapor gönderilir. Raporda şunlar bulunabilir:",
+        ],
+        bullets: [
+          "Hatanın türü ve kodda oluştuğu yer",
+          "Cihaz modeli, işletim sistemi ve uygulama sürümü, dil, boş bellek gibi teknik durum bilgileri",
+          "Uygulama kurulumuna özel rastgele bir kimlik; adını ya da hesabını içermez",
+        ],
+        after: [
+          "Açılış süresi gibi performans ölçümleri de kullanımların yaklaşık yüzde birinde gönderilir. Her internet bağlantısında olduğu gibi GlitchTip sunucusu IP adresini görebilir. Oyuncu adları, oyunda yazdıkların ve ekran görüntüleri rapora eklenmez.",
+        ],
+        link: { label: "GlitchTip'in politikası", url: "https://glitchtip.com/legal/privacy" },
+      },
+      {
+        title: "6. Senin başlattığın paylaşımlar",
         paragraphs: [
           "Parti sonucunu görsel olarak paylaşırsan görsel, seçtiğin uygulamaya gönderilir. Görsel önce telefonunun geçici klasöründe oluşturulur. Görselde oyuncu adları olabilir; paylaşmadan önce adların nasıl görüneceğini seçebilirsin. Sonrasında seçtiğin uygulamanın politikası geçerlidir.",
         ],
       },
       {
-        title: "6. Verileri neden işliyoruz",
+        title: "7. Verileri neden işliyoruz",
         bullets: [
           "Oyunu çalıştırmak, kayıtlarını ve satın aldığın ürünleri sunmak için (seninle aramızdaki hizmet ilişkisi)",
           "İznin gereken yerlerde reklam göstermek için (açık rızan)",
-          "Uygulamayı reklamla ücretsiz sunmak ve sahteciliği önlemek için (meşru menfaat, yasanın izin verdiği yerlerde)",
+          "Uygulamayı reklamla ücretsiz sunmak, hataları düzeltmek ve sahteciliği önlemek için (meşru menfaat, yasanın izin verdiği yerlerde)",
         ],
         after: [
-          "Kişisel verilerini para karşılığı satmayız. Uygulamada ayrı bir analiz ya da çökme raporu hizmeti yoktur. Google ve RevenueCat verileri ABD dahil başka ülkelerdeki sunucularda işleyebilir. Bu hizmetlere giden veriler aktarım sırasında şifrelenir.",
+          "Kişisel verilerini para karşılığı satmayız. Uygulamada ayrı bir kullanım analizi hizmeti yoktur. Google, RevenueCat ve GlitchTip verileri ABD dahil başka ülkelerdeki sunucularda işleyebilir. Bu hizmetlere giden veriler aktarım sırasında şifrelenir.",
         ],
       },
       {
-        title: "7. Saklama ve silme",
+        title: "8. Saklama ve silme",
         bullets: [
           "Bir oyuncunun istatistiğini silmek için: Oyuncular ekranında adın yanındaki menüden \"İstatistiğini sil\". Adın geçtiği maç geçmişi ve raporlar bununla silinmez.",
           "Tüm istatistiği silmek için: Ayarlar, \"Tüm istatistiği sıfırla\".",
@@ -112,29 +128,29 @@ export const socialPlayPolicy: Policy = {
           "RevenueCat'teki anonim satın alma kaydının silinmesini bizden isteyebilirsin. Kaydı bulabilmemiz için mağaza sipariş numaranı yazman gerekir. Mağazanın kendi satın alma kaydı Google ya da Apple'da kalır.",
         ],
         after: [
-          "AdMob ve RevenueCat'teki kayıtların ne kadar tutulduğu bu şirketlerin politikalarına bağlıdır.",
+          "AdMob, RevenueCat ve GlitchTip'teki kayıtların ne kadar tutulduğu bu şirketlerin politikalarına bağlıdır.",
         ],
       },
       {
-        title: "8. Haklarının kullanımı",
+        title: "9. Haklarının kullanımı",
         paragraphs: [
           "Yaşadığın yere göre (KVKK, GDPR ve benzeri yasalar) verilerin hakkında bilgi isteme, düzeltme, silme, itiraz etme ve verdiğin izni geri çekme hakkın vardır. Bunun için bize yazabilirsin. Yaşadığın ülkenin veri koruma kurumuna da başvurabilirsin; Türkiye'de bu kurum Kişisel Verileri Koruma Kurumu'dur.",
         ],
       },
       {
-        title: "9. Çocuklar",
+        title: "10. Çocuklar",
         paragraphs: [
           "Uygulama 13 yaş ve üzeri içindir ve çocuklara yönelik değildir. 13 yaşından küçük çocuklardan bilerek kişisel veri toplamayız. Böyle bir durum fark edersen bize yaz, elimizdeki veriyi silelim.",
         ],
       },
       {
-        title: "10. Değişiklikler",
+        title: "11. Değişiklikler",
         paragraphs: [
           "Politika değişirse yeni hâli burada yayınlanır ve üstteki tarih güncellenir.",
         ],
       },
       {
-        title: "11. İletişim",
+        title: "12. İletişim",
         paragraphs: [
           "Geliştirici: OGZ Interactives",
           "E-posta: ogz.interactives@gmail.com",
@@ -148,7 +164,7 @@ export const socialPlayPolicy: Policy = {
       developerLabel: "Developer / Publisher",
       updatedLabel: "Effective & Last Updated Date",
       contactLabel: "Email",
-      updated: "15 December 2026",
+      updated: "16 December 2026",
     },
     intro: [
       "Social Play (the \"app\") is a collection of face-to-face party games played on one phone, developed by OGZ Interactives (\"we\", \"us\"). This policy explains what data the Android and iOS versions process, why, and the choices you have.",
@@ -161,6 +177,7 @@ export const socialPlayPolicy: Policy = {
           "The player names you type and your game history stay on your phone. They are not sent to a server of ours, because we do not run one.",
           "Ads are shown by Google AdMob, which processes some device data to do so. We only request non-personalized ads.",
           "Purchases are handled by Google Play or the App Store and verified by RevenueCat. We never receive your card details.",
+          "If the app runs into an error, a technical error report is sent to GlitchTip. It does not include player names or anything you type in a game.",
           "The app does not ask for access to your camera, microphone, contacts, photos or GPS location.",
         ],
       },
@@ -222,24 +239,39 @@ export const socialPlayPolicy: Policy = {
         link: { label: "RevenueCat's policy", url: "https://www.revenuecat.com/privacy" },
       },
       {
-        title: "5. Sharing that you start",
+        title: "5. Error reports (GlitchTip)",
+        paragraphs: [
+          "If the app runs into an unexpected error or crashes, an automatic report is sent to the error tracking service GlitchTip so that we can find and fix the problem. A report may include:",
+        ],
+        bullets: [
+          "The type of error and where in the code it happened",
+          "Device model, operating system and app version, language, and technical details such as free memory",
+          "A random ID for this installation of the app; it does not contain your name or account",
+        ],
+        after: [
+          "Performance measurements such as launch time are also sent for about one percent of uses. As with any internet connection, the GlitchTip server can see your IP address. Player names, anything you type in a game and screenshots are not added to reports.",
+        ],
+        link: { label: "GlitchTip's policy", url: "https://glitchtip.com/legal/privacy" },
+      },
+      {
+        title: "6. Sharing that you start",
         paragraphs: [
           "If you share a party result as a picture, it is sent to the app you pick. The picture is first created in your phone's temporary folder. It may contain player names; you can choose how names appear before sharing. After that, the policy of the app you picked applies.",
         ],
       },
       {
-        title: "6. Why we process data",
+        title: "7. Why we process data",
         bullets: [
           "To run the game and provide your saves and purchases (our service relationship with you)",
           "To show ads where your permission is required (your consent)",
-          "To offer the app for free with ads and prevent fraud (legitimate interests, where the law allows)",
+          "To offer the app for free with ads, fix errors and prevent fraud (legitimate interests, where the law allows)",
         ],
         after: [
-          "We do not sell your personal data for money. The app contains no separate analytics or crash reporting service. Google and RevenueCat may process data on servers in other countries, including the United States. Data sent to these services is encrypted in transit.",
+          "We do not sell your personal data for money. The app contains no separate usage analytics service. Google, RevenueCat and GlitchTip may process data on servers in other countries, including the United States. Data sent to these services is encrypted in transit.",
         ],
       },
       {
-        title: "7. Keeping and deleting data",
+        title: "8. Keeping and deleting data",
         bullets: [
           "To delete one player's statistics: on the Players screen, open the menu next to the name and choose \"Delete their stats\". This does not remove match history and reports that mention the name.",
           "To delete all statistics: Settings, \"Reset all statistics\".",
@@ -248,29 +280,29 @@ export const socialPlayPolicy: Policy = {
           "You can ask us to delete your anonymous purchase record at RevenueCat. Please include your store order number so that we can find it. The store's own purchase record stays with Google or Apple.",
         ],
         after: [
-          "How long AdMob and RevenueCat keep their records depends on the policies of those companies.",
+          "How long AdMob, RevenueCat and GlitchTip keep their records depends on the policies of those companies.",
         ],
       },
       {
-        title: "8. Your rights",
+        title: "9. Your rights",
         paragraphs: [
           "Depending on where you live (GDPR, UK GDPR, KVKK, US state laws and similar), you may have the right to ask about your data, correct it, delete it, object to its use and withdraw consent. Contact us to use these rights. You can also complain to your local data protection authority.",
         ],
       },
       {
-        title: "9. Children",
+        title: "10. Children",
         paragraphs: [
           "The app is meant for people aged 13 and over and is not directed at children. We do not knowingly collect personal data from children under 13. If you believe this has happened, contact us and we will delete any data we hold.",
         ],
       },
       {
-        title: "10. Changes",
+        title: "11. Changes",
         paragraphs: [
           "If this policy changes, the new version is published here and the date at the top is updated.",
         ],
       },
       {
-        title: "11. Contact",
+        title: "12. Contact",
         paragraphs: [
           "Developer: OGZ Interactives",
           "Email: ogz.interactives@gmail.com",
